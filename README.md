@@ -14,10 +14,19 @@ teems-mappings/
 ├── GTAPv10/
 │   ├── GTAPv6/
 │   └── GTAPv7/
-└── GTAPv11/
+├── GTAPv11/
+│   ├── GTAPv6/
+│   ├── GTAPv7/
+│   ├── GTAP-AEZ/      # GTAP-AEZ layer: AEZS, ENDW (the AEZ land endowments)
+│   └── GTAP-EP/       # GTAP-Power layer: ACTS (the electricity technologies)
+└── GTAPv12/
     ├── GTAPv6/
-    └── GTAPv7/
+    ├── GTAPv7/
+    ├── GTAP-AEZ/
+    └── GTAP-EP/
 ```
+
+A model layer that redefines a set's elements (GTAP-AEZ replaces the endowments with the agro-ecological zones, GTAP-Power replaces the electricity activity with transmission and the generation technologies) carries its own mappings for that set alongside the data-format ones; `ems_data()` reads the layer's bucket first and falls back to the data format for every other set. GTAP-E leaves every element list alone and reads the `GTAPv7` mappings unchanged.
 
 ## File format
 
@@ -57,6 +66,7 @@ The `AR5`, `WB7`, and `WB23` mappings are derived from the [countrycode](https:/
 | `macro_sector` | crops, food, livestock, mnfcs, svces | Broad five-sector aggregation |
 | `food` | ~15 sectors | Detailed food and agricultural breakdown |
 | `energy` | ~20 sectors | Detailed energy sector breakdown |
+| `energy_nest` | 9 sectors | Coal, gas (with gas distribution), oil (with petroleum products) and electricity kept apart over a macro remainder; the coarsest aggregation the GTAP-E energy nest admits |
 | `manufacturing` | ~15 sectors | Detailed manufacturing breakdown |
 | `services` | ~10 sectors | Detailed services breakdown |
 | `medium` | ~30 sectors | Intermediate aggregation |
@@ -68,6 +78,26 @@ The `AR5`, `WB7`, and `WB23` mappings are derived from the [countrycode](https:/
 |------|----------|-------------|
 | `labor_agg` | capital, labor, land, natlres | Aggregated labor endowments |
 | `labor_diff` | capital, land, natlres, sklab, unsklab | Skilled/unskilled labor differentiation |
+| `full` | All | No aggregation |
+
+### GTAP-AEZ layer (`AEZS`, `ENDW`)
+
+GTAP 11 and 12 AEZ databases. The `ENDW` mappings carry the 18 AEZ land endowments through the same grouping as `AEZS`, with the other endowments unchanged.
+
+| Name | Elements | Description |
+|------|----------|-------------|
+| `climate` | boreal, temperate, tropical | Climate zones |
+| `lgp` | lgp1 to lgp6 | Length-of-growing-period bands |
+| `full` | All | No aggregation |
+
+### GTAP-Power layer (`ACTS`)
+
+GTAP 11 and 12 Power databases (76 activities). The standard sector mappings cannot be applied to a GTAP-Power database: every one of them sends the electricity activities to a single bucket, merging base-load with peak-load generation so that the model's `EBL` and `EPL` nests overlap.
+
+| Name | Elements | Description |
+|------|----------|-------------|
+| `power` | 11 sectors | The official GTAP-Power reference aggregation: transmission, base load and peak load apart over coal, oil, gas, petroleum products and a macro remainder |
+| `power_tech` | 22 sectors | Every generation technology kept apart over the `energy_nest` fuels and a macro remainder |
 | `full` | All | No aggregation |
 
 ## Usage
