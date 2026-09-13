@@ -40,6 +40,8 @@ deu,oecd
 ...
 ```
 
+Element names are lowercase in both columns. `teems` folds every set element to lowercase on input (the database's own `Land`, `NatlRes` or `CGDS` included), so a custom mapping may use any case, but the mappings kept here are lowercase throughout.
+
 ## Available mappings
 
 ### Region (`REG`)
