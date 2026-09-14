@@ -3,7 +3,7 @@
 Aggregations of the 18 agro-ecological zones, for the `AEZS` set and for
 the `ENDW` set that contains them. Generated from the database's own
 element lists by
-`teems_dev/scripts/gtap_aez_scoping/make_aez_mappings.R`; regenerate
+`teems-dev/scripts/gtap_aez_scoping/make_aez_mappings.R`; regenerate
 rather than editing by hand.
 
 ## The zones
@@ -81,7 +81,7 @@ mapping (`ENDW = "<path>.csv"`) instead compares case-sensitively
 against the raw HAR spellings — `AEZ1`, `Capital`, `NatlRes` — before
 lowercasing, so it would fail the coverage check. Capitalised copies for
 that path are written to
-`teems_dev/scripts/gtap_aez_scoping/mappings/`.
+`teems-dev/scripts/gtap_aez_scoping/mappings/`.
 
 ## Loading
 
